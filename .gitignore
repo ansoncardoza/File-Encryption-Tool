@@ -1,0 +1,27 @@
+﻿# Python virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Sensitive keys and environment variables
+mykey.key
+.env
+.env.*
+
+# Local database
+instance/
+
+# Uploaded and generated files
+uploads/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

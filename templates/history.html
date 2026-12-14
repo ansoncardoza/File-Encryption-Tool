@@ -1,0 +1,73 @@
+
+{% extends "index.html" %}
+
+{% block content %}
+
+{% if evidence_type %}
+
+<section>
+    <h2>{{ evidence_title }}</h2>
+
+    <p><strong>Evidence Folder:</strong> {{ evidence_folder }}</p>
+
+    <a href="{{ url_for('history') }}">← Back to History</a>
+
+    <hr>
+
+    {% if evidence_files %}
+
+        <h3>Available Evidence Files</h3>
+
+        <ul>
+            {% for file in evidence_files %}
+            <li>
+                <strong>{{ file.name }}</strong>
+                |
+                <a href="{{ url_for('download_file', file_type=evidence_type, filename=file.name) }}">
+                    Download Evidence
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+
+    {% else %}
+
+        <p>No evidence files available.</p>
+
+    {% endif %}
+</section>
+
+{% else %}
+
+<section>
+    <h2>File History & Evidence</h2>
+
+    <p>Access your encrypted and decrypted file evidence separately.</p>
+
+    <br>
+
+    <div>
+        <h3>Encrypted Evidence</h3>
+        <p>View files generated through the encryption process.</p>
+
+        <a href="{{ url_for('encrypted_evidence') }}">
+            <button type="button">Open Encrypted Evidence</button>
+        </a>
+    </div>
+
+    <br>
+
+    <div>
+        <h3>Decrypted Evidence</h3>
+        <p>View files generated through the decryption process.</p>
+
+        <a href="{{ url_for('decrypted_evidence') }}">
+            <button type="button">Open Decrypted Evidence</button>
+        </a>
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

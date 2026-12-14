@@ -1,0 +1,44 @@
+
+{% extends "index.html" %}
+
+{% block title %}Decrypt File{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>Decrypt File</h2>
+    <p>Select an encrypted file and enter the password used during encryption.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div>
+            <label for="file">Select Encrypted File (.enc):</label>
+            <input
+                type="file"
+                id="file"
+                name="file"
+                accept=".enc"
+                required
+            >
+        </div>
+
+        <br>
+
+        <div>
+            <label for="password">Enter Original Password:</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            >
+        </div>
+
+        <br>
+
+        <button type="submit">Decrypt File</button>
+
+    </form>
+</section>
+
+{% endblock %}

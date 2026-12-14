@@ -1,0 +1,57 @@
+
+{% extends "index.html" %}
+
+{% block title %}Encrypt File{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2>Encrypt File</h2>
+
+    <p>Select a file and create a password to protect it.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div>
+            <label for="file">Select File:</label>
+            <input
+                type="file"
+                id="file"
+                name="file"
+                required
+            >
+        </div>
+
+        <br>
+
+        <div>
+            <label for="password">Enter Password:</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            >
+        </div>
+
+        <br>
+
+        <div>
+            <label for="confirm_password">Confirm Password:</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                required
+            >
+        </div>
+
+        <br>
+
+        <button type="submit">Encrypt File</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

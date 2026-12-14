@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>File Encryption Tool - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🔐 File Encryption Tool</h1>
+        <p>Secure your files with AES-256-GCM encryption</p>
+
+        <nav>
+            <a href="{{ url_for('index') }}"><strong>Dashboard</strong></a>
+            &nbsp;&nbsp;&nbsp;
+            <a href="{{ url_for('encrypt') }}"><strong>Encrypt File</strong></a>
+            &nbsp;&nbsp;&nbsp;
+            <a href="{{ url_for('decrypt') }}"><strong>Decrypt File</strong></a>
+            &nbsp;&nbsp;&nbsp;
+            <a href="{{ url_for('history') }}"><strong>History</strong></a>
+        </nav>
+    </header>
+
+    <main>
+
+        
+            <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                    <section class="messages {{ category }}">
+                    <p>{{ message }}</p>
+                    </section>
+                    {% endfor %}
+                {% endif %}
+        {% endwith %}
+
+
+        <!-- Page Content -->
+        {% block content %}
+
+        <section>
+            <h2>Dashboard</h2>
+            <p>Welcome! Manage your file encryption and decryption.</p>
+
+            <a href="{{ url_for('encrypt') }}">
+                <button type="button">Encrypt File</button>
+            </a>
+
+            &nbsp;&nbsp;
+
+            <a href="{{ url_for('decrypt') }}">
+                <button type="button">Decrypt File</button>
+            </a>
+        </section>
+
+        <section>
+            <h2>File Statistics</h2>
+
+            <div class="statistics">
+                <div>
+                    <h3>Total Files Encrypted</h3>
+                    <p>{{ total_encrypted | default(0) }}</p>
+                </div>
+
+                <div>
+                    <h3>Total Files Decrypted</h3>
+                    <p>{{ total_decrypted | default(0) }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Recent Activities</h2>
+
+            {% if recent_activities %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Activity</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for activity in recent_activities %}
+                        <tr>
+                            <td>{{ activity.filename }}</td>
+                            <td>{{ activity.action }}</td>
+                            <td>{{ activity.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No recent activities available.</p>
+            {% endif %}
+        </section>
+
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>File Encryption Tool | Sclaria Cybersecurity Internship Project</p>
+        <p>By Anson Stanley Cardoza</p>
+        <p>Sclaria Intern ID: SCL-2026-00450</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
