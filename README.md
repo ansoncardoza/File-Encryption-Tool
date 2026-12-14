@@ -9,8 +9,6 @@ The File Encryption Tool demonstrates practical implementation of symmetric encr
 
 ## Screenshots
 The application provides a simple web interface for password-based file encryption and decryption using AES-256-GCM.
-
-## Screenshots
 ### Application Dashboard
 ![File Encryption Tool Dashboard](Screenshots/File%20Enxryption%20Tool.png)
 
