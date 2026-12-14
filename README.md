@@ -178,6 +178,7 @@ Core encryption and decryption functionality implemented and tested.
 ### 1. Clone the Repository
 
 git clone https://github.com/ansoncardoza/File-Encryption-Tool.git
+
 cd File-Encryption-Tool
 
 ### 2. Create a Virtual Environment
