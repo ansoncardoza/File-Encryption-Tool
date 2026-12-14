@@ -27,7 +27,7 @@ The application provides a simple web interface for password-based file encrypti
 ### Security Validation
 ![Incorrect Password or Modified File](Screenshots/Incorrect%20Password%20or%20Modified.png)
 
-Explore more by clicking ![Screenshots](Screenshots) folder for additional application views, encryption and decryption workflows, file history, and security validation tests.
+Explore more by clicking [Screenshots] folder for additional application views, encryption and decryption workflows, file history, and security validation tests.
 
 ## Key Features
 
