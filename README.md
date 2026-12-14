@@ -5,24 +5,29 @@ A Python-based web application for securely encrypting and decrypting files usin
 The application allows users to protect files with a password through a simple Flask web interface.
 
 ## Project Overview
-Application Dashboard
-Screenshots/File Enxryption Tool.png
-
-Successful Encryption
-Screenshots/Encryption Successful.png
-
-Successful Decryption
-
-Encrypted File History
-
-Decrypted File History
-
-Security Validation
-
 The File Encryption Tool demonstrates practical implementation of symmetric encryption, password-based key derivation, cryptographic authentication, and secure file handling.
 
 ## Screenshots
+The application provides a simple web interface for password-based file encryption and decryption using AES-256-GCM.
 
+## Screenshots
+### Application Dashboard
+![File Encryption Tool Dashboard](Screenshots/File%20Enxryption%20Tool.png)
+
+### Successful Encryption
+![Successful Encryption](Screenshots/Encryption%20Successful.png)
+
+### Successful Decryption
+![Successful Decryption](Screenshots/Decryption%20Successful.png)
+
+### Encrypted File History
+![Encrypted File History](Screenshots/Encrypted%20Evidence%20History.png)
+
+### Decrypted File History
+![Decrypted File History](Screenshots/Decrypted%20Evidence%20History.png)
+
+### Security Validation
+![Incorrect Password or Modified File](Screenshots/Incorrect%20Password%20or%20Modified.png)
 
 ## Key Features
 
